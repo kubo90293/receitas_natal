@@ -1,0 +1,74 @@
+
+    body {
+      background-color: #FFFDF8;
+      color: #102C70;
+      font-family: 'Nunito', sans-serif;
+      background-image: 
+        radial-gradient(#D9EEFC 1.2px, transparent 1.2px),
+        radial-gradient(#F3C96B 0.9px, #FFFDF8 0.9px);
+      background-size: 48px 48px;
+      background-position: 0 0, 24px 24px;
+    }
+
+    .filter-btn.active {
+    background-color: #102C70 !important;
+    color: #FFFDF8 !important;
+    border-color: #102C70 !important;
+}
+
+    /* Borda artesanal estilo cartão de receita */
+    .recipe-card-border {
+      border: 2px dashed #A9D8F2;
+      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    .recipe-card-border:hover {
+      border-color: #65B5E8;
+      transform: translateY(-4px);
+    }
+
+    /* Flocos de neve flutuantes suaves */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(8deg); }
+    }
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    /* Estilos de impressão para imprimir apenas a receita aberta */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #printable-recipe-area, #printable-recipe-area * {
+        visibility: visible;
+      }
+      #printable-recipe-area {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #FFFDF8 !important;
+        box-shadow: none !important;
+        border: 2px dashed #A9D8F2 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+
+    /* Scrollbar personalizada */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFFDF8;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #A9D8F2;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #65B5E8;
+    }
+ 

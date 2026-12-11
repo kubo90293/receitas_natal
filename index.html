@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Receitas Natalinas | Armazém Seu Natalino</title>
+  <link rel="icon" type="image/png" href="logo.png.jpg">
+
+  <!-- Fontes do Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS + Paleta Oficial -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: '#102C70',
+            sky: '#65B5E8',
+            ice: '#D9EEFC',
+            warmwhite: '#FFFDF8',
+            gold: '#F3C96B',
+            pastel: '#A9D8F2',
+          },
+          fontFamily: {
+            script: ['"Great Vibes"', 'cursive'],
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Nunito"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Seus arquivos separados -->
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body class="bg-warmwhite text-navy font-sans min-h-screen flex flex-col selection:bg-gold selection:text-navy">
+
+  <!-- Cabeçalho -->
+  <header class="sticky top-0 z-40 bg-warmwhite/95 backdrop-blur-md border-b-2 border-dashed border-pastel shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        
+        <!-- Logo Oficial Armazém Seu Natalino -->
+        <a href="#" onclick="resetFilters(event)" class="flex items-center gap-3.5 group focus:outline-none">
+          <div class="relative w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0 rounded-2xl bg-warmwhite p-1.5 border-2 border-pastel group-hover:border-gold shadow-sm transition-all duration-300 group-hover:scale-105 overflow-hidden flex items-center justify-center">
+            <img 
+              src="logo.png.jpg"
+              alt="Logo Oficial Armazém Seu Natalino" 
+              class="w-full h-full object-contain"
+            />
+          </div>
+          <div>
+            <span class="block text-[11px] font-bold uppercase tracking-[0.2em] text-sky">Caderno de Receitas</span>
+            <h1 class="font-script text-2xl sm:text-3xl text-navy leading-none">Armazém Seu Natalino</h1>
+            <span class="text-xs text-navy/70 font-medium hidden sm:inline-block">Tradição & carinho na sua mesa de Natal</span>
+          </div>
+        </a>
+
+        <!-- Barra de Busca e Ações Rápidas -->
+        <div class="flex items-center gap-2 sm:gap-3 w-full md:w-auto">
+          <div class="relative flex-grow md:w-72 lg:w-80">
+            <input 
+              type="text" 
+              id="search-input"
+              placeholder="Buscar receita ou ingrediente..." 
+              class="w-full pl-10 pr-9 py-2.5 rounded-full bg-ice/60 border-2 border-pastel text-navy placeholder-navy/50 text-sm font-semibold focus:outline-none focus:bg-warmwhite focus:border-sky transition-colors"
+            />
+            <svg class="w-4 h-4 text-navy/60 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+            </svg>
+            <button id="clear-search" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-navy/50 hover:text-navy text-xs font-bold p-1" title="Limpar busca">✕</button>
+          </div>
+
+          <!-- Botão Favoritos -->
+          <button 
+            onclick="toggleFavoritesFilter()" 
+            id="fav-filter-btn"
+            class="relative p-2.5 rounded-full bg-ice hover:bg-pastel/60 text-navy border border-pastel transition-all flex items-center gap-1.5"
+            title="Ver receitas favoritas"
+          >
+            <svg id="fav-header-icon" class="w-5 h-5 text-sky transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+            </svg>
+            <span id="fav-count" class="text-xs font-extrabold bg-navy text-warmwhite w-5 h-5 rounded-full flex items-center justify-center">0</span>
+          </button>
+
+          <!-- Botão Lista de Compras -->
+          <button 
+            onclick="toggleShoppingDrawer(true)" 
+            class="relative p-2.5 sm:px-4 sm:py-2.5 rounded-full bg-navy hover:bg-navy/90 text-warmwhite border-2 border-gold shadow-sm transition-all flex items-center gap-2 font-bold text-sm"
+            title="Abrir Lista de Compras"
+          >
+            <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+            </svg>
+            <span class="hidden sm:inline">Lista de Compras</span>
+            <span id="shopping-badge" class="bg-gold text-navy text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section Acolhedora -->
+  <section class="relative overflow-hidden bg-gradient-to-b from-ice/90 via-ice/40 to-warmwhite pt-8 pb-10 sm:pt-12 sm:pb-14 border-b border-pastel/60">
+    <!-- Ornamentos SVG Decorativos -->
+    <div class="pointer-events-none select-none">
+      <svg class="w-14 h-14 text-sky/40 absolute top-6 left-6 animate-float" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M12 2v20M2 12h20M4.93 4.93l14.14 14.14M19.07 4.93L4.93 19.07M12 6l-2-2m2 2l2-2M12 18l-2 2m2-2l2 2M6 12l-2-2m2 2l-2 2M18 12l2-2m-2 2l2 2"/>
+      </svg>
+      <svg class="w-7 h-7 text-gold absolute top-12 right-12 animate-pulse" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+      </svg>
+      <svg class="w-5 h-5 text-gold absolute bottom-8 left-1/4" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+      </svg>
+      <svg class="w-24 h-28 hidden md:block absolute -top-2 right-8 opacity-85" viewBox="0 0 100 120" fill="none">
+        <line x1="30" y1="0" x2="30" y2="35" stroke="#F3C96B" stroke-width="2.5"/>
+        <rect x="25" y="32" width="10" height="6" rx="2" fill="#F3C96B"/>
+        <circle cx="30" cy="56" r="19" fill="#A9D8F2" stroke="#102C70" stroke-width="2"/>
+        <path d="M30 63 C30 63 22 57 22 52 C22 49 25 47 28 49 C29 50 30 51 30 51 C30 51 31 50 32 49 C35 47 38 49 38 52 C38 57 30 63 30 63 Z" fill="#FFFDF8"/>
+        <line x1="72" y1="0" x2="72" y2="52" stroke="#F3C96B" stroke-width="2.5"/>
+        <rect x="67" y="49" width="10" height="6" rx="2" fill="#F3C96B"/>
+        <circle cx="72" cy="77" r="22" fill="#65B5E8" stroke="#102C70" stroke-width="2"/>
+        <path d="M52 72 Q72 64 92 72" stroke="#FFFDF8" stroke-width="4" fill="none"/>
+        <path d="M53 84 Q72 76 91 84" stroke="#D9EEFC" stroke-width="4" fill="none"/>
+      </svg>
+    </div>
+
+    <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+      <!-- Logo Oficial em Destaque na Hero Section -->
+      <div class="mx-auto mb-5 flex flex-col items-center">
+        <div class="relative mx-auto w-40 h-40 sm:w-48 sm:h-48 rounded-3xl bg-warmwhite p-2.5 border-2 border-gold shadow-gold flex items-center justify-center overflow-hidden">
+          <img 
+            src="logo.png.jpg"
+            alt="Logo Oficial Armazém Seu Natalino" 
+            class="w-full h-full object-contain"
+          />
+        </div>
+      </div>
+
+      <!-- Faixa estilo fita natalina -->
+      <div class="inline-flex items-center gap-2 px-5 py-1.5 rounded-full bg-warmwhite border-2 border-gold shadow-gold mb-4">
+        <span class="text-gold text-base">★</span>
+        <span class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-navy">Especial de Natal • Edição Colecionável</span>
+        <span class="text-gold text-base">★</span>
+      </div>
+
+      <h2 class="font-script text-4xl sm:text-6xl text-navy mb-3 drop-shadow-sm">
+        Sabores que aquecem o coração neste Natal
+      </h2>
+      
+      <!-- Ornamento divisor com coração -->
+      <div class="flex items-center justify-center gap-3 my-3">
+        <span class="h-[2px] w-16 sm:w-24 bg-gradient-to-r from-transparent to-navy rounded-full"></span>
+        <svg class="w-6 h-6 text-navy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+        <span class="h-[2px] w-16 sm:w-24 bg-gradient-to-l from-transparent to-navy rounded-full"></span>
+      </div>
+
+      <p class="text-navy/85 text-base sm:text-lg max-w-2xl mx-auto font-medium leading-relaxed mb-7">
+        Selecionamos as 9 receitas mais queridas do <strong class="text-navy font-extrabold">Armazém Seu Natalino</strong>. Dos assados suculentos às sobremesas geladas na travessa, tudo explicado com carinho para a sua ceia.
+      </p>
+
+      <!-- Filtros de Categoria -->
+      <div id="category-filters" class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+        <button onclick="setCategory('Todas')" data-cat="Todas" class="cat-btn active px-5 py-2.5 rounded-full text-sm font-extrabold transition-all shadow-sm bg-navy text-warmwhite border-2 border-navy">
+          Todas as Receitas (9)
+        </button>
+        <button onclick="setCategory('Pratos Principais')" data-cat="Pratos Principais" class="cat-btn px-5 py-2.5 rounded-full text-sm font-extrabold transition-all bg-warmwhite text-navy border-2 border-pastel hover:bg-ice">
+          🍖 Pratos Principais (3)
+        </button>
+        <button onclick="setCategory('Acompanhamentos')" data-cat="Acompanhamentos" class="cat-btn px-5 py-2.5 rounded-full text-sm font-extrabold transition-all bg-warmwhite text-navy border-2 border-pastel hover:bg-ice">
+          🥗 Acompanhamentos (1)
+        </button>
+        <button onclick="setCategory('Sobremesas')" data-cat="Sobremesas" class="cat-btn px-5 py-2.5 rounded-full text-sm font-extrabold transition-all bg-warmwhite text-navy border-2 border-pastel hover:bg-ice">
+          🍨 Sobremesas (5)
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Conteúdo Principal: Grade de Cartões de Receitas -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-6 pb-3 border-b border-pastel/60">
+      <p id="results-counter" class="text-sm font-bold text-navy/80">
+        Exibindo todas as <span class="text-navy font-extrabold">9 receitas</span> natalinas
+      </p>
+      <div id="active-filter-tag" class="hidden items-center gap-2 text-xs font-bold bg-ice text-navy px-3 py-1.5 rounded-full border border-pastel">
+        <span id="filter-label">Filtro ativo</span>
+        <button onclick="resetFilters()" class="text-sky hover:text-navy font-extrabold ml-1">Limpar ✕</button>
+      </div>
+    </div>
+
+    <div id="recipes-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+
+    <div id="empty-state" class="hidden text-center py-16 px-4 bg-warmwhite rounded-3xl recipe-card-border max-w-lg mx-auto my-8">
+      <div class="w-16 h-16 bg-ice rounded-full flex items-center justify-center mx-auto mb-4 text-3xl">❄️</div>
+      <h3 class="font-script text-3xl text-navy mb-2">Nenhuma receita encontrada</h3>
+      <p class="text-navy/75 text-sm mb-6">Não encontramos nenhuma receita com esse termo ou filtro. Que tal explorar todo o nosso caderno de Natal?</p>
+      <button onclick="resetFilters()" class="px-6 py-2.5 rounded-full bg-sky hover:bg-navy text-warmwhite font-extrabold text-sm transition-colors shadow-sm">
+        Ver Todas as Receitas
+      </button>
+    </div>
+  </main>
+
+  <!-- Seção Destaque: Dica do Seu Natalino -->
+  <section class="max-w-5xl mx-auto px-4 sm:px-6 mb-14 w-full">
+    <div class="bg-ice/70 rounded-3xl p-6 sm:p-8 border-2 border-dashed border-sky relative overflow-hidden shadow-card">
+      <div class="flex flex-col sm:flex-row items-center gap-6">
+        <div class="w-16 h-16 rounded-2xl bg-warmwhite border-2 border-gold flex items-center justify-center flex-shrink-0 shadow-gold text-3xl">
+          🎁
+        </div>
+        <div class="text-center sm:text-left flex-grow">
+          <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-navy bg-gold/40 px-3 py-0.5 rounded-full mb-1">Planejamento da Ceia</span>
+          <h3 class="font-script text-2xl sm:text-3xl text-navy">Organize sua Lista de Compras de Natal!</h3>
+          <p class="text-sm text-navy/80 mt-1">
+            Abra qualquer receita e clique em <strong>"Adicionar à Lista de Compras"</strong> para reunir todos os ingredientes do seu menu natalino em um só lugar.
+          </p>
+        </div>
+        <button onclick="toggleShoppingDrawer(true)" class="px-5 py-3 rounded-full bg-navy hover:bg-sky text-warmwhite font-extrabold text-sm transition-colors whitespace-nowrap shadow-sm border border-gold">
+          Abrir Minha Lista
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Rodapé Elegante Azul-Marinho -->
+  <footer class="bg-navy text-warmwhite border-t-4 border-gold mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8 pb-8 border-b border-pastel/20">
+        <div class="flex items-center gap-4">
+          <div class="w-20 h-20 bg-warmwhite rounded-2xl p-1.5 border-2 border-gold shadow-gold flex-shrink-0 overflow-hidden flex items-center justify-center">
+            <img 
+              src="logo.png.jpg"
+              alt="Logo Oficial Armazém Seu Natalino" 
+              class="w-full h-full object-contain"
+            />
+          </div>
+          <div>
+            <h4 class="font-script text-3xl text-gold">Armazém Seu Natalino</h4>
+            <p class="text-ice text-sm">Receitas feitas com amor, tradição e sabor para celebrar em família.</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-4 text-sm font-bold">
+          <button onclick="setCategory('Todas'); window.scrollTo({top: 0, behavior: 'smooth'})" class="text-ice hover:text-gold transition-colors">Todas as Receitas</button>
+          <span class="text-pastel/30">•</span>
+          <button onclick="setCategory('Pratos Principais'); window.scrollTo({top: 0, behavior: 'smooth'})" class="text-ice hover:text-gold transition-colors">Pratos Principais</button>
+          <span class="text-pastel/30">•</span>
+          <button onclick="setCategory('Acompanhamentos'); window.scrollTo({top: 0, behavior: 'smooth'})" class="text-ice hover:text-gold transition-colors">Acompanhamentos</button>
+          <span class="text-pastel/30">•</span>
+          <button onclick="setCategory('Sobremesas'); window.scrollTo({top: 0, behavior: 'smooth'})" class="text-ice hover:text-gold transition-colors">Sobremesas</button>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-pastel gap-2">
+        <p>© 2020–2026 Armazém Seu Natalino. Todos os direitos reservados.</p>
+        <p class="flex items-center gap-1.5 text-gold font-semibold">
+          <span>❄</span> Bom apetite e Feliz Natal! <span>❄</span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL DE RECEITA DETALHADA -->
+  <div id="recipe-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-navy/70 backdrop-blur-sm p-3 sm:p-6 flex items-start justify-center" onclick="closeModalOnBackdrop(event)">
+    <div id="printable-recipe-area" class="relative w-full max-w-3xl bg-warmwhite rounded-3xl border-2 border-dashed border-sky shadow-2xl my-4 sm:my-8 overflow-hidden">
+      <div class="bg-gradient-to-r from-ice via-ice/80 to-ice px-6 py-6 sm:px-8 sm:py-7 border-b-2 border-dashed border-pastel relative">
+        <button onclick="closeRecipeModal()" class="no-print absolute top-4 right-4 w-10 h-10 rounded-full bg-warmwhite hover:bg-navy text-navy hover:text-warmwhite border border-pastel flex items-center justify-center font-extrabold transition-colors shadow-sm" aria-label="Fechar receita">
+          ✕
+        </button>
+
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          <span id="modal-category" class="px-3.5 py-1 rounded-full bg-navy text-warmwhite text-xs font-extrabold tracking-wide">Categoria</span>
+          <span id="modal-time" class="px-3.5 py-1 rounded-full bg-warmwhite text-navy border border-pastel text-xs font-bold flex items-center gap-1">⏱ Tempo</span>
+        </div>
+
+        <h2 id="modal-title" class="font-script text-4xl sm:text-5xl text-navy leading-tight pr-10">Título da Receita</h2>
+        <p id="modal-tagline" class="text-navy/85 italic font-semibold text-sm sm:text-base mt-1.5 flex items-center gap-2">
+          <span class="text-sky">♥</span> <span id="modal-tagline-text">Frase especial</span>
+        </p>
+      </div>
+
+      <div class="no-print bg-warmwhite px-6 py-3 border-b border-pastel/60 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <button id="modal-fav-btn" onclick="toggleCurrentRecipeFavorite()" class="px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold border-2 transition-all flex items-center gap-1.5">
+            <span id="modal-fav-heart">♡</span> <span id="modal-fav-label">Favoritar</span>
+          </button>
+          <button onclick="addAllIngredientsToShopping()" class="px-4 py-2 rounded-full bg-sky hover:bg-navy text-warmwhite text-xs sm:text-sm font-extrabold transition-colors flex items-center gap-1.5 shadow-sm">
+            <span>🛒</span> Adicionar à Lista de Compras
+          </button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="copyRecipeText()" class="px-3.5 py-2 rounded-full bg-ice hover:bg-pastel/70 text-navy text-xs font-extrabold transition-colors" title="Copiar receita">
+            📋 Copiar
+          </button>
+          <button onclick="window.print()" class="px-3.5 py-2 rounded-full bg-ice hover:bg-pastel/70 text-navy text-xs font-extrabold transition-colors" title="Imprimir cartão">
+            🖨️ Imprimir
+          </button>
+        </div>
+      </div>
+
+      <div class="p-6 sm:p-8 space-y-8">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+          <div class="md:col-span-5 bg-ice/45 rounded-2xl p-5 border border-pastel">
+            <div class="flex items-center justify-between mb-4 pb-2 border-b border-pastel">
+              <h3 class="font-script text-3xl text-navy flex items-center gap-2">
+                <span>🥣</span> Ingredientes
+              </h3>
+              <span class="text-[11px] font-bold text-navy/60 no-print">Toque para marcar</span>
+            </div>
+            <ul id="modal-ingredients" class="space-y-2.5 text-sm text-navy font-semibold"></ul>
+          </div>
+
+          <div class="md:col-span-7">
+            <div class="mb-4 pb-2 border-b border-pastel">
+              <h3 class="font-script text-3xl text-navy flex items-center gap-2">
+                <span>👩‍🍳</span> Modo de Preparo
+              </h3>
+            </div>
+            <ol id="modal-steps" class="space-y-4 text-sm sm:text-base text-navy/90 leading-relaxed"></ol>
+          </div>
+        </div>
+
+        <div id="modal-tip-box" class="hidden rounded-2xl bg-gradient-to-r from-gold/25 via-warmwhite to-gold/25 border-2 border-dashed border-gold p-5 relative">
+          <div class="flex items-start gap-3.5">
+            <div class="w-10 h-10 rounded-full bg-gold text-navy flex items-center justify-center font-extrabold text-lg flex-shrink-0 shadow-sm">
+              ★
+            </div>
+            <div>
+              <h4 class="font-script text-2xl text-navy">Dica Especial do Seu Natalino:</h4>
+              <p id="modal-tip-text" class="text-sm sm:text-base text-navy font-bold mt-0.5"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-dashed border-pastel flex items-center justify-between text-xs text-navy/70 font-bold">
+          <span>Armazém Seu Natalino • Receitas de Natal</span>
+          <span class="text-sky">♥ Feito com carinho</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GAVETA LATERAL (DRAWER): LISTA DE COMPRAS -->
+  <div id="shopping-drawer" class="fixed inset-0 z-50 hidden bg-navy/60 backdrop-blur-sm flex justify-end" onclick="closeDrawerOnBackdrop(event)">
+    <div class="w-full max-w-md bg-warmwhite h-full shadow-2xl border-l-2 border-gold flex flex-col">
+      <!-- Topo da Lista -->
+      <div class="bg-navy text-warmwhite p-5 flex items-center justify-between border-b-2 border-gold">
+        <div class="flex items-center gap-2.5">
+          <span class="text-2xl">🛒</span>
+          <div>
+            <h3 class="font-script text-2xl text-gold leading-none">Lista de Compras</h3>
+            <span class="text-xs text-ice">Ingredientes para sua ceia de Natal</span>
+          </div>
+        </div>
+        <button onclick="toggleShoppingDrawer(false)" class="w-9 h-9 rounded-full bg-warmwhite/15 hover:bg-warmwhite/25 text-warmwhite flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <!-- Adicionar Item Manualmente -->
+      <form onsubmit="addManualShoppingItem(event)" class="p-4 bg-ice/60 border-b border-pastel flex gap-2">
+        <input 
+          type="text" 
+          id="manual-item-input"
+          placeholder="Adicionar item extra (ex: Nozes)..." 
+          class="flex-grow px-3.5 py-2 rounded-full bg-warmwhite border border-pastel text-sm text-navy font-semibold focus:outline-none focus:border-sky"
+        />
+        <button type="submit" class="px-4 py-2 rounded-full bg-sky hover:bg-navy text-warmwhite font-extrabold text-sm transition-colors">
+          + Add
+        </button>
+      </form>
+
+      <!-- Lista de Itens -->
+      <div id="shopping-list-container" class="flex-grow overflow-y-auto p-5 space-y-2.5 bg-warmwhite"></div>
+
+      <!-- Rodapé da Lista -->
+      <div class="p-4 bg-ice/60 border-t border-pastel flex items-center justify-between gap-2">
+        <button onclick="copyShoppingList()" class="flex-1 py-2.5 px-3 rounded-full bg-sky hover:bg-navy text-warmwhite text-xs font-extrabold transition-colors">
+          📋 Copiar Lista
+        </button>
+        <button onclick="clearCompletedShopping()" class="py-2.5 px-3 rounded-full bg-warmwhite hover:bg-ice text-navy border border-pastel text-xs font-bold transition-colors">
+          Limpar Marcados
+        </button>
+        <button onclick="clearAllShopping()" class="py-2.5 px-3 rounded-full bg-warmwhite hover:bg-red-50 text-red-700 border border-red-200 text-xs font-bold transition-colors">
+          Limpar Tudo
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTIFICAÇÃO FLUTUANTE (TOAST) -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 px-5 py-3 rounded-full bg-navy text-warmwhite border-2 border-gold shadow-xl text-sm font-bold transition-all">
+    <span class="text-gold">★</span>
+    <span id="toast-message">Mensagem</span>
+  </div>
+
+</body>
+</html>
