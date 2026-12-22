@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Receitas Natalinas | Armazém Seu Natalino</title>
-  <link rel="icon" type="image/png" href="logo.png.jpg">
+  <link rel="icon" type="image/jpeg" href="logo.png.jpg">
 
   <!-- Fontes do Google -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -68,7 +68,7 @@
             <input 
               type="text" 
               id="search-input"
-              placeholder="Buscar receita ou ingrediente..." 
+              placeholder="Buscar receita, patê, drink ou ingrediente..." 
               class="w-full pl-10 pr-9 py-2.5 rounded-full bg-ice/60 border-2 border-pastel text-navy placeholder-navy/50 text-sm font-semibold focus:outline-none focus:bg-warmwhite focus:border-sky transition-colors"
             />
             <svg class="w-4 h-4 text-navy/60 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -166,22 +166,48 @@
       </div>
 
       <p class="text-navy/85 text-base sm:text-lg max-w-2xl mx-auto font-medium leading-relaxed mb-7">
-        Selecionamos as 9 receitas mais queridas do <strong class="text-navy font-extrabold">Armazém Seu Natalino</strong>. Dos assados suculentos às sobremesas geladas na travessa, tudo explicado com carinho para a sua ceia.
+        Selecionamos as 40 receitas mais queridas do <strong class="text-navy font-extrabold">Armazém Seu Natalino</strong>. Dos assados, patês e acompanhamentos às sobremesas geladas e drinks para a sua ceia.
       </p>
 
       <!-- Filtros de Categoria -->
       <div id="category-filters" class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
         <button onclick="setCategory('Todas')" data-cat="Todas" class="cat-btn active px-5 py-2.5 rounded-full text-sm font-extrabold transition-all shadow-sm bg-navy text-warmwhite border-2 border-navy">
-          Todas as Receitas (9)
+          Todas as Receitas (40)
         </button>
         <button onclick="setCategory('Pratos Principais')" data-cat="Pratos Principais" class="cat-btn px-5 py-2.5 rounded-full text-sm font-extrabold transition-all bg-warmwhite text-navy border-2 border-pastel hover:bg-ice">
-          🍖 Pratos Principais (3)
+          🍖 Pratos Principais (8)
         </button>
         <button onclick="setCategory('Acompanhamentos')" data-cat="Acompanhamentos" class="cat-btn px-5 py-2.5 rounded-full text-sm font-extrabold transition-all bg-warmwhite text-navy border-2 border-pastel hover:bg-ice">
-          🥗 Acompanhamentos (1)
+          🥗 Acompanhamentos & Patês (9)
         </button>
         <button onclick="setCategory('Sobremesas')" data-cat="Sobremesas" class="cat-btn px-5 py-2.5 rounded-full text-sm font-extrabold transition-all bg-warmwhite text-navy border-2 border-pastel hover:bg-ice">
-          🍨 Sobremesas (5)
+          🍨 Sobremesas (10)
+        </button>
+        <button onclick="setCategory('Bebidas & Drinks')" data-cat="Bebidas & Drinks" class="cat-btn px-5 py-2.5 rounded-full text-sm font-extrabold transition-all bg-warmwhite text-navy border-2 border-pastel hover:bg-ice">
+          🥂 Bebidas & Drinks (13)
+        </button>
+      </div>
+
+      <!-- Subfiltros de Bebidas (Com Álcool / Sem Álcool) -->
+      <div id="drink-subfilters" class="hidden flex-wrap items-center justify-center gap-2 mt-3">
+        <button onclick="setSubFilter('Todos')" data-sub="Todos" class="sub-btn px-3.5 py-1 rounded-full text-xs font-extrabold bg-navy text-warmwhite border border-navy transition-colors">
+          Todos (13)
+        </button>
+        <button onclick="setSubFilter('Com Álcool')" data-sub="Com Álcool" class="sub-btn px-3.5 py-1 rounded-full text-xs font-extrabold bg-warmwhite text-navy border border-gold hover:bg-gold/30 transition-colors">
+          🍹 Com Álcool (9)
+        </button>
+        <button onclick="setSubFilter('Sem Álcool')" data-sub="Sem Álcool" class="sub-btn px-3.5 py-1 rounded-full text-xs font-extrabold bg-warmwhite text-navy border border-sky hover:bg-ice transition-colors">
+          🥤 Sem Álcool (4)
+        </button>
+      </div>
+
+      <!-- Botão Sortear Receita Aleatória -->
+      <div class="mt-4">
+        <button 
+          onclick="openRandomRecipe()" 
+          class="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-gold hover:bg-navy text-navy hover:text-warmwhite border-2 border-navy/10 font-extrabold text-xs sm:text-sm transition-all shadow-gold"
+        >
+          <span>🎲</span> Me Surpreenda! (Sortear Receita)
         </button>
       </div>
     </div>
@@ -191,7 +217,7 @@
   <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
     <div class="flex flex-wrap items-center justify-between gap-2 mb-6 pb-3 border-b border-pastel/60">
       <p id="results-counter" class="text-sm font-bold text-navy/80">
-        Exibindo todas as <span class="text-navy font-extrabold">9 receitas</span> natalinas
+        Exibindo todas as <span class="text-navy font-extrabold">40 receitas</span> natalinas
       </p>
       <div id="active-filter-tag" class="hidden items-center gap-2 text-xs font-bold bg-ice text-navy px-3 py-1.5 rounded-full border border-pastel">
         <span id="filter-label">Filtro ativo</span>
@@ -255,9 +281,11 @@
           <span class="text-pastel/30">•</span>
           <button onclick="setCategory('Pratos Principais'); window.scrollTo({top: 0, behavior: 'smooth'})" class="text-ice hover:text-gold transition-colors">Pratos Principais</button>
           <span class="text-pastel/30">•</span>
-          <button onclick="setCategory('Acompanhamentos'); window.scrollTo({top: 0, behavior: 'smooth'})" class="text-ice hover:text-gold transition-colors">Acompanhamentos</button>
+          <button onclick="setCategory('Acompanhamentos'); window.scrollTo({top: 0, behavior: 'smooth'})" class="text-ice hover:text-gold transition-colors">Acompanhamentos & Patês</button>
           <span class="text-pastel/30">•</span>
           <button onclick="setCategory('Sobremesas'); window.scrollTo({top: 0, behavior: 'smooth'})" class="text-ice hover:text-gold transition-colors">Sobremesas</button>
+          <span class="text-pastel/30">•</span>
+          <button onclick="setCategory('Bebidas & Drinks'); window.scrollTo({top: 0, behavior: 'smooth'})" class="text-ice hover:text-gold transition-colors">Bebidas & Drinks</button>
         </div>
       </div>
 
@@ -395,6 +423,16 @@
       </div>
     </div>
   </div>
+
+  <!-- BOTÃO VOLTAR AO TOPO -->
+  <button 
+    id="back-to-top" 
+    onclick="window.scrollTo({top: 0, behavior: 'smooth'})" 
+    class="no-print fixed bottom-5 right-5 z-30 hidden w-11 h-11 rounded-full bg-navy hover:bg-sky text-gold hover:text-warmwhite border-2 border-gold shadow-lg items-center justify-center font-extrabold text-lg transition-all"
+    title="Voltar ao topo"
+  >
+    ↑
+  </button>
 
   <!-- NOTIFICAÇÃO FLUTUANTE (TOAST) -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 px-5 py-3 rounded-full bg-navy text-warmwhite border-2 border-gold shadow-xl text-sm font-bold transition-all">
