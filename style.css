@@ -1,74 +1,88 @@
+/* Estilos personalizados do Armazém Seu Natalino */
 
-    body {
-      background-color: #FFFDF8;
-      color: #102C70;
-      font-family: 'Nunito', sans-serif;
-      background-image: 
-        radial-gradient(#D9EEFC 1.2px, transparent 1.2px),
-        radial-gradient(#F3C96B 0.9px, #FFFDF8 0.9px);
-      background-size: 48px 48px;
-      background-position: 0 0, 24px 24px;
-    }
-
-    .filter-btn.active {
-    background-color: #102C70 !important;
-    color: #FFFDF8 !important;
-    border-color: #102C70 !important;
+.shadow-gold {
+  box-shadow: 0 4px 16px -2px rgba(243, 201, 107, 0.35);
 }
 
-    /* Borda artesanal estilo cartão de receita */
-    .recipe-card-border {
-      border: 2px dashed #A9D8F2;
-      transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-    }
-    .recipe-card-border:hover {
-      border-color: #65B5E8;
-      transform: translateY(-4px);
-    }
+.shadow-card {
+  box-shadow: 0 8px 24px -4px rgba(16, 44, 112, 0.08);
+}
 
-    /* Flocos de neve flutuantes suaves */
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-8px) rotate(8deg); }
-    }
-    .animate-float {
-      animation: floatSlow 5s ease-in-out infinite;
-    }
+.recipe-card-border {
+  border: 2px dashed #A9D8F2;
+  transition: all 0.25s ease;
+}
 
-    /* Estilos de impressão para imprimir apenas a receita aberta */
-    @media print {
-      body * {
-        visibility: hidden;
-      }
-      #printable-recipe-area, #printable-recipe-area * {
-        visibility: visible;
-      }
-      #printable-recipe-area {
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        background: #FFFDF8 !important;
-        box-shadow: none !important;
-        border: 2px dashed #A9D8F2 !important;
-      }
-      .no-print {
-        display: none !important;
-      }
-    }
+.recipe-card-border:hover {
+  border-color: #65B5E8;
+  transform: translateY(-4px);
+  box-shadow: 0 14px 28px -6px rgba(16, 44, 112, 0.14);
+}
 
-    /* Scrollbar personalizada */
-    ::-webkit-scrollbar {
-      width: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #FFFDF8;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #A9D8F2;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #65B5E8;
-    }
- 
+/* Botões de categoria */
+.cat-btn.active {
+  background-color: #102C70 !important;
+  color: #FFFDF8 !important;
+  border-color: #102C70 !important;
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-6px) rotate(4deg); }
+}
+
+.animate-float {
+  animation: floatSlow 4s ease-in-out infinite;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#recipes-grid article {
+  animation: fadeInUp 0.35s ease both;
+}
+
+/* Barra de rolagem combinando com a paleta */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #D9EEFC;
+}
+::-webkit-scrollbar-thumb {
+  background: #65B5E8;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #102C70;
+}
+
+/* Impressão limpa do cartão de receita */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-recipe-area,
+  #printable-recipe-area * {
+    visibility: visible;
+  }
+  #printable-recipe-area {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    box-shadow: none !important;
+    border: 2px dashed #65B5E8 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
